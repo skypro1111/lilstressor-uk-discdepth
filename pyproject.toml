@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lilstressor-uk-discdepth"
+version = "1.0.0"
+description = "Discourse-Depth 12L pure-neural Ukrainian word stress model (23.28M params, SentenceTopicBus + weight-tied recurrent depth, 96.36% UK-StressBench / 83.00% UNLP 2025)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Serhii Kravchenko" },
+]
+keywords = ["ukrainian", "stress", "accentuation", "tts", "homographs", "discourse", "recurrent-depth", "onnx", "pytorch", "nlp"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Ukrainian",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "huggingface_hub>=0.23",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+onnx = [
+    "onnxruntime>=1.18",
+]
+pytorch = [
+    "torch>=2.2",
+]
+export = [
+    "torch>=2.2",
+    "onnx>=1.16",
+    "onnxruntime>=1.18",
+]
+dev = [
+    "pytest>=8.0",
+    "torch>=2.2",
+    "onnxruntime>=1.18",
+]
+all = [
+    "torch>=2.2",
+    "onnx>=1.16",
+    "onnxruntime>=1.18",
+    "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://huggingface.co/spaces/skypro1111/lilstressor-uk"
+Repository = "https://github.com/skypro1111/lilstressor-uk-discdepth"
+"Model Weights" = "https://huggingface.co/skypro1111/lilstressor-uk-discdepth"
+"Production Dense 8L" = "https://github.com/skypro1111/lilstressor-uk"
+
+[project.scripts]
+lilstress-discdepth = "lilstressor_discdepth.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lilstressor_discdepth*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
